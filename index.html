@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="resultados"></section>
+    <script>
+        let numeros = [];
+        for (let i = 0; i < 5; i++) {
+            let num;
+            do {
+                num = Number(prompt(`Digite o ${i+1}º número:`));
+            } while (isNaN(num));
+            numeros.push(num);
+        }
+
+        let soma = 0;
+        let maior = numeros[0];
+        let menor = numeros[0];
+        for (let i = 0; i < numeros.length; i++) {
+            soma += numeros[i];
+            if (numeros[i] > maior) maior = numeros[i];
+            if (numeros[i] < menor) menor = numeros[i];
+        }
+        let media = soma / numeros.length;
+
+        const resultados = document.getElementById('resultados');
+        resultados.innerHTML = `
+            <p>Soma dos números: ${soma}</p>
+            <p>Média: ${media}</p>
+            <p>Maior número: ${maior}</p>
+            <p>Menor número: ${menor}</p>
+        `;
+    </script>
+</body>
+</html>
